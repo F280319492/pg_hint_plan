@@ -707,6 +707,23 @@ other			.
 					/* ignore */
 				}
 
+	/*
+	 * These rules are specific to pg_hint_plan --- they implement parenthesis
+	 * counting.  These must appear before the {self} rule so that they take
+	 * precedence over it.
+	 */
+
+"("				{
+					cur_state->paren_depth++;
+					/* ignore */
+				}
+
+")"				{
+					if (cur_state->paren_depth > 0)
+						cur_state->paren_depth--;
+					/* ignore */
+				}
+
 {self}			{
 					/* ignore */
 				}

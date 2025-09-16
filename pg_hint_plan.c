@@ -2053,6 +2053,9 @@ get_hints_from_comment(const char *p)
 
 		if (sr == QUERY_SCAN_EOL)
 			break;
+
+		/* Make sure we can break out of loop if stuck. */
+		CHECK_FOR_INTERRUPTS();
 	}
 
 	query_scan_finish(sstate);
